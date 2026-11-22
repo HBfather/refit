@@ -360,7 +360,16 @@ html[data-large=true] #builder > .card > h3 { font-size:21px; }
 #workout #restPanel .rest-inline{font-size:11px}
 #workout #restPanel .rest-inline #restSeconds{min-height:34px;width:3.5em;padding:3px;font-size:13px;border-radius:7px}
 #builder .routine-item{scroll-margin-block-start:16px}
-</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes"></head><body><a class="skip-link" href="#appMain">본문으로 이동</a><main id="appMain" tabindex="-1"><header><div><h1>RE:FIT <small>v5.9.20</small></h1><small>1RM 기반 운동 프로그램</small></div><button class="compact" onclick="go('home')">⌂ 대시보드</button></header><div class="display-control"><span class="display-label">화면 설정</span><button id="fontToggle" onclick="toggleLargeText()" aria-pressed="false">가 큰 글씨 켜기</button></div>
+#builder #exerciseLibrary{scroll-margin-block-start:16px}
+#builder .routine-add-next{display:block;min-height:42px;margin:8px 0 0 auto;padding:6px 10px;border:1px solid #d3dfcb;background:#edf4e7;color:#32513b;font-size:13px;font-weight:650}
+#builder .routine-recommendation{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 7px;font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums}
+#builder .recommendation-rm{white-space:nowrap;color:#4f6258}
+#builder .recommendation-rm strong{color:#244e39;font-weight:750}
+#builder .recommendation-divider{color:#9bab9d}
+#builder .recommendation-range{color:#4f6258}
+#builder .recommendation-bound{white-space:nowrap}
+#builder .recommendation-bound strong{color:#244e39;font-weight:700}
+</style><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><meta name="mobile-web-app-capable" content="yes"></head><body><a class="skip-link" href="#appMain">본문으로 이동</a><main id="appMain" tabindex="-1"><header><div><h1>RE:FIT <small>v5.9.23</small></h1><small>1RM 기반 운동 프로그램</small></div><button class="compact" onclick="go('home')">⌂ 대시보드</button></header><div class="display-control"><span class="display-label">화면 설정</span><button id="fontToggle" onclick="toggleLargeText()" aria-pressed="false">가 큰 글씨 켜기</button></div>
 <div id="saveBar"><small id="saveStatus" role="status">운동 변경 사항은 자동 저장됩니다.</small> <button id="retrySave" class="compact" onclick="save()" hidden>다시 저장</button></div><section id="home" class="page"><section class="home-section home-quote" aria-labelledby="homeQuoteTitle">
   <div class="section-toolbar"><h2 id="homeQuoteTitle">오늘의 명언</h2><button class="quote-next" onclick="nextQuote()" aria-label="다른 명언 보기">↻</button></div>
   <div class="motivation"><p id="motivationLine"></p></div>
@@ -394,7 +403,7 @@ html[data-large=true] #builder > .card > h3 { font-size:21px; }
     <div id="routinePlan"></div>
     <button class="compact" onclick="deleteRoutine()">프로그램 삭제</button>
   </div>
-  <div class="card" id="exerciseLibrary"><h3>부위별 운동 목록</h3>
+  <div class="card" id="exerciseLibrary" tabindex="-1" aria-label="부위별 운동 목록"><h3>부위별 운동 목록</h3>
     <label for="libraryArea">부위</label><select id="libraryArea" onchange="catalogArea=this.value;renderBuilder()"></select>
     <label for="libraryName">추가할 운동 종목</label>
     <form class="routine-input" onsubmit="event.preventDefault();rememberExercise(document.getElementById('libraryName'))">
@@ -404,7 +413,7 @@ html[data-large=true] #builder > .card > h3 { font-size:21px; }
   </div>
   <button id="startRoutine" class="primary routine-start" onclick="startProgramFromEditor()">이 프로그램 시작</button>
 </section>
-<section id="workout" class="page"><small>WORKOUT</small><div class="row workout-heading"><h2 id="workoutTitle">오늘의 운동</h2><span class="pill" id="workoutGoal"></span></div><p id="workoutDate"></p><div id="workoutProgress" class="workout-banner"></div><div id="restDock"><div id="restPanel" class="card timer"><span id="restStatus" hidden></span><div class="clock" id="restClock" role="timer" aria-label="남은 휴식 시간">01:00</div><div class="rest-controls"><button id="restStart" onclick="restartVisibleRest()">시작</button><button id="restPause" onclick="pauseTimer()">일시정지</button><button id="restResume" onclick="resumeTimer()">재개</button><button onclick="resetTimer()">초기화</button><label class="rest-inline" title="다음 휴식 시간. 0초는 자동 휴식 끄기"><input aria-label="다음 휴식 시간 (초)" id="restSeconds" type="number" min="0" max="1800" step="1" inputmode="numeric" onchange="setRestDuration(this)"><span>초</span></label></div></div></div><div id="workoutItems"></div>
+<section id="workout" class="page"><small>WORKOUT</small><div class="row workout-heading"><h2 id="workoutTitle">오늘의 운동</h2><span class="pill" id="workoutGoal"></span></div><p id="workoutDate"></p><div id="workoutProgress" class="workout-banner" hidden></div><div id="restDock" hidden><div id="restPanel" class="card timer"><span id="restStatus" hidden></span><div class="clock" id="restClock" role="timer" aria-label="남은 휴식 시간">01:00</div><div class="rest-controls"><button id="restStart" onclick="restartVisibleRest()">시작</button><button id="restPause" onclick="pauseTimer()">일시정지</button><button id="restResume" onclick="resumeTimer()">재개</button><button onclick="resetTimer()">초기화</button><label class="rest-inline" title="다음 휴식 시간. 0초는 자동 휴식 끄기"><input aria-label="다음 휴식 시간 (초)" id="restSeconds" type="number" min="0" max="1800" step="1" inputmode="numeric" onchange="setRestDuration(this)"><span>초</span></label></div></div></div><div id="workoutItems"></div>
 <details id="workoutAddExercise" class="card"><summary>+ 운동 추가</summary>
   <div class="grid"><div><label for="workoutCatalogArea">부위</label><select id="workoutCatalogArea" onchange="workoutCatalogArea=this.value;paintWorkoutCatalog()"></select></div>
   <div><label for="workoutCatalogName">종목</label><select id="workoutCatalogName"></select></div></div>
@@ -888,7 +897,7 @@ renderWorkout = function () {
     slot.appendChild?.(panel);
     restPlacement = {id:session.id,index:placement.index,setIndex:placement.setIndex};
   }
-  $('workoutTitle').textContent = sessionLabel(session)+' 운동';
+  $('workoutTitle').textContent = sessionLabel(session);
   $('restSeconds').value = restDuration();
   $('restSeconds').disabled = session.finished;
   $('restStart').disabled = session.finished;
@@ -1100,6 +1109,13 @@ function addLibraryExercise(index) {
   const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   added?.scrollIntoView?.({block:'start',behavior:reduceMotion?'instant':'smooth'});
 }
+function returnToExerciseLibrary() {
+  document.activeElement?.blur?.();
+  const library = $('exerciseLibrary');
+  library?.focus?.({preventScroll:true});
+  const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+  library?.scrollIntoView?.({block:'start',behavior:reduceMotion?'instant':'smooth'});
+}
 function reorderRoutine(index, offset) {
   const items = editingRoutine()?.items;
   const other = index + offset;
@@ -1224,13 +1240,14 @@ renderBuilder = function () {
         <div class="routine-order"><button class="compact" aria-label="위로 이동" onclick="reorderRoutine(${index},-1)"${index?'':' disabled'}>↑</button>
         <button class="compact" aria-label="아래로 이동" onclick="reorderRoutine(${index},1)"${index===routine.items.length-1?' disabled':''}>↓</button>
         <button class="compact" onclick="removeRoutineExercise(${index})">빼기</button></div></div>
-        ${rm?`<p class="note routine-recommendation">1RM ${numberText(rm)}kg · ${programRecommendation(item.name,step)}</p>`:''}
+        ${rm?`<p class="note routine-recommendation"><span class="recommendation-rm">1RM <strong>${numberText(rm)}kg</strong></span><span class="recommendation-divider" aria-hidden="true">/</span><span class="recommendation-range">${clean(goal().name)} 권장 <span class="recommendation-bound">${low}%<strong>(${numberText(rm*low/100)}kg)</strong></span> ~ <span class="recommendation-bound">${high}%<strong>(${numberText(rm*high/100)}kg)</strong></span></span></p>`:''}
         ${reading?`<div class="program-intensity"><div class="row"><label for="programPercentSlider-${index}">운동 강도 (%1RM)</label>
           <select class="weight-step" aria-label="적용 중량 단위" onchange="setProgramWeightStep(${index},this.value)"><option value="5"${step===5?' selected':''}>5kg 단위</option><option value="10"${step===10?' selected':''}>10kg 단위</option></select></div>
           <input id="programPercentSlider-${index}" type="range" min="${low}" max="${high}" step="5" value="${reading.selected}" oninput="previewProgramPercent(${index},this.value)">
           <div class="percent-ticks note">${ticks.map(p=>'<span>'+p+'%</span>').join('')}</div>
           <output id="programPercentReading-${index}" for="programPercentSlider-${index}">${programSliderText(reading)}</output></div>`:''}
-        <div class="grid routine-values">${fields.map(([field,label,value,min,max,step])=>`<div><label>${label}</label><input ${field==='weight'?'id="routineWeight-'+index+'" ':''}type="number" value="${value}" min="${min}" max="${max}" step="${step}" onchange="editRoutineExercise(${index},'${field}',this)"></div>`).join('')}</div></article>`;
+        <div class="grid routine-values">${fields.map(([field,label,value,min,max,step])=>`<div><label>${label}</label><input ${field==='weight'?'id="routineWeight-'+index+'" ':''}type="number" value="${value}" min="${min}" max="${max}" step="${step}" onchange="editRoutineExercise(${index},'${field}',this)"></div>`).join('')}</div>
+        <button class="routine-add-next" onclick="returnToExerciseLibrary()">다른 운동 추가 ↓</button></article>`;
     }).join('') || '<p class="note">부위별 운동 목록에서 운동을 담으세요.</p>';
   }
   $('startRoutine').disabled = !routine?.items.length;
